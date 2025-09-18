@@ -40,7 +40,7 @@ export function LoginForm({
         password,
       });
       if (error) throw error;
-      router.push("/auth/protected"); // ganti ke halaman dashboard kamu
+      router.push("/auth/protected");
     } catch (error: unknown) {
       setError(error instanceof Error ? error.message : "An error occurred");
     } finally {
@@ -54,7 +54,7 @@ export function LoginForm({
     const { error } = await supabase.auth.signInWithOAuth({
       provider: "google",
       options: {
-        redirectTo: `${window.location.origin}/auth/callback`,
+        redirectTo: `${window.location.origin}/auth/protected`,
       },
     });
     if (error) setError(error.message);
